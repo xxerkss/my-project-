@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arman.dev | Кенжеқұл Арман Арыстанұлы — Жеке Портфолио</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navdark: '#111827',    /* Навигация — қою көк */
+                        bgmain: '#F4F6FC',     /* Негізгі фон — ашық сұр */
+                        card: '#FFFFFF',       /* Карточкалар — ақ */
+                        primary: '#2563EB',    /* Негізгі көк */
+                        success: '#10B981',    /* Жасыл */
+                        warning: '#F59E0B',    /* Қызғылт сары */
+                        danger: '#EF4444',     /* Қызыл */
+                        graytext: '#6B7280',   /* Қосымша мәтін */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F6FC;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* Сырғымалы жол (Marquee / Бегущая строка) */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marqueeScroll 30s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Жұмсақ көтерілу және портфолио карточкаларының стилі */
+        .portfolio-card {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(17, 24, 39, 0.04);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.09);
+        }
+
+        /* Суреттердің пропорциясын сақтау */
+        .photo-frame {
+            object-fit: cover;
+        }
+
+        /* Hero бөліміндегі қалқымалы белгішелер анимациясы */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-badge-1 { animation: floatSlow 4s ease-in-out infinite; }
+        .float-badge-2 { animation: floatSlow 5s ease-in-out infinite 1s; }
+        .float-badge-3 { animation: floatSlow 4.5s ease-in-out infinite 0.5s; }
+
+        /* Бөлімдерге өткенде жоғарғы мәзірдің биіктігін ескеру */
+        section[id] {
+            scroll-margin-top: 115px;
+        }
+    </style>
+</head>
+<body class="bg-[#F4F6FC] text-[#111827] antialiased selection:bg-[#2563EB] selection:text-white">
+
+    <!-- =================================================================== -->
+    <!-- ЖОҒАРҒЫ НАВИГАЦИЯЛЫҚ ПАНЕЛЬ (#111827) ЖӘНЕ СЫРҒЫМАЛЫ ЖОЛ (MARQUEE) -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-50 bg-[#111827] text-white shadow-lg">
+        <!-- Міндетті сырғымалы жол (Бегущая строка) -->
+        <div class="bg-[#0B0F19] border-b border-gray-800 py-2 px-4 text-xs font-medium flex items-center">
+            <span class="shrink-0 bg-[#2563EB] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md mr-3 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                Жаңалық
+            </span>
+            <div class="marquee-wrapper flex-1">
+                <div class="marquee-content text-gray-200">
+                    Қош келдіңіз! &nbsp;•&nbsp; 
+                    <span class="text-white font-semibold">Кенжеқұл Арман Арыстанұлы</span> — 17 жаста &nbsp;•&nbsp; 
+                    Туған өлкем: Жамбыл облысы, Шу ауданы &nbsp;•&nbsp; 
+                    <span class="text-[#10B981] font-semibold">Халықаралық инженерлік-технологиялық университетінің (METU) студенті</span> &nbsp;•&nbsp; 
+                    <span class="text-[#F59E0B] font-semibold"></span> &nbsp;•&nbsp; 
+                    Мақсатым: Сапалы білім алып, болашақта өз саламның білікті маманы болу!
+                </div>
+            </div>
+        </div>
+
+        <!-- Негізгі жоғарғы мәзір (Navbar) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Логотип -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-blue-600/30 group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <div>
+                        <span class="text-lg font-extrabold tracking-tight text-white">Arman<span class="text-[#2563EB]">.dev</span></span>
+                        <span class="hidden sm:block text-[10px] text-gray-400 uppercase tracking-widest">Жеке Веб-Сайт</span>
+                    </div>
+                </a>
+
+                <!-- Десктоп навигациялық мәзір (5 міндетті бөлім) -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2" id="topNav">
+                    <a href="#home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold bg-[#2563EB] text-white transition-all">
+                        Басты бет
+                    </a>
+                    <a href="#family" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition-all">
+                        Менің отбасым
+                    </a>
+                    <a href="#hobbies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition-all">
+                        Қызығушылықтарым
+                    </a>
+                    <a href="#achievements" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition-all">
+                        Жетістіктерім
+                    </a>
+                    <a href="#contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition-all">
+                        Байланыс
+                    </a>
+                </nav>
+
+                <!-- Оң жақ батырма және мобильді мәзір түймесі -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-semibold transition-all shadow-sm">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Байланысу</span>
+                    </a>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-gray-800 text-gray-200 hover:text-white hover:bg-[#2563EB] transition-colors" aria-label="Мәзір">
+                        <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильді ашылмалы мәзір -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#111827] border-t border-gray-800 px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#2563EB] text-white">1. Басты бет</a>
+            <a href="#family" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white">2. Менің отбасым</a>
+            <a href="#hobbies" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white">3. Менің қызығушылықтарым</a>
+            <a href="#achievements" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white">4. Менің жетістіктерім</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white">5. Байланыс</a>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- НЕГІЗГІ КОНТЕНТ: БАРЛЫҚ БӨЛІМДЕР ТӨМЕН ҚАРАЙ РЕТІМЕН КӨРІНЕДІ        -->
+    <!-- =================================================================== -->
+    <main>
+
+        <!-- =============================================================== -->
+        <!-- 1. БАСТЫ БЕТ (HERO & ТАНЫСТЫРУ)                                 -->
+        <!-- =============================================================== -->
+        <section id="home" class="pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Сол жақ таныстыру мәтіні -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-gray-200 shadow-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+                        <span class="text-xs font-semibold text-[#111827] tracking-wide">Таныстыру • Жеке портфолио</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-[#111827] leading-[1.15] tracking-tight">
+                        Сәлем! Менің атым — <br>
+                        <span class="text-[#2563EB]">Кенжеқұл Арман</span> <br>
+                        <span class="text-[#111827]">Арыстанұлы</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-[#6B7280] leading-relaxed max-w-2xl">
+                        Жасым <strong class="text-[#111827]">17-де</strong>. Жамбыл облысы, Шу ауданында мектепті аяқтадым. Қазір білімімді жалғастырып, жаңа дағдыларды меңгеріп жүрмін.
+                    </p>
+
+                    <!-- Негізгі 3 ақпарат блогы (Білімім, Туған өлкем, Мақсатым) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="portfolio-card p-4 border-l-4 border-l-[#2563EB]">
+                            <div class="flex items-center gap-2 text-[#2563EB] text-xs font-bold uppercase mb-1.5">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <span>Білімім</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-[#111827] leading-snug">
+                                Халықаралық инженерлік-технологиялық университетінің (METU) студентімін
+                            </p>
+                        </div>
+
+                        <div class="portfolio-card p-4 border-l-4 border-l-[#10B981]">
+                            <div class="flex items-center gap-2 text-[#10B981] text-xs font-bold uppercase mb-1.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Туған өлкем</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-[#111827] leading-snug">
+                                Жамбыл облысы, Шу ауданы
+                            </p>
+                        </div>
+
+                        <div class="portfolio-card p-4 border-l-4 border-l-[#F59E0B]">
+                            <div class="flex items-center gap-2 text-[#F59E0B] text-xs font-bold uppercase mb-1.5">
+                                <i class="fa-solid fa-bullseye"></i>
+                                <span>Мақсатым</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-[#111827] leading-snug">
+                                Сапалы білім алып, болашақта өз саламның білікті маманы болу
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Әрекет батырмалары -->
+                    <div class="flex flex-wrap items-center gap-4 pt-3">
+                        <a href="#contact" class="px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-lg shadow-blue-600/25 flex items-center gap-2">
+                            <span>Менімен байланысу</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#family" class="px-6 py-3.5 rounded-xl bg-white hover:bg-gray-50 text-[#111827] border border-gray-200 text-sm font-semibold transition-all flex items-center gap-2">
+                            <span>Төмен қарай көру</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-[#2563EB]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Оң жақ фотосурет (Референс суреттегідей шеңберлі сәндік жақтау мен қалқымалы белгішелер) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
+                        <!-- Сыртқы көк сәндік шеңбер -->
+                        <div class="absolute inset-3 rounded-full border-[14px] border-[#2563EB]/15"></div>
+                        <div class="absolute inset-7 rounded-full bg-gradient-to-tr from-[#2563EB] to-blue-400 shadow-2xl shadow-blue-600/20"></div>
+                        
+                        <!-- Негізгі фотосурет -->
+                        <div class="relative w-[82%] h-[82%] rounded-full overflow-hidden border-4 border-white shadow-xl bg-white z-10">
+                            <img src="WhatsApp Image 2026-12-05 at 17.43.06.jpeg" 
+                                 onerror="this.src='https://placehold.co/500x500/2563EB/FFFFFF?text=Кенжеқұл+Арман'" 
+                                 alt="Кенжеқұл Арман — METU студенті" 
+                                 class="w-full h-full photo-frame">
+                        </div>
+
+                        <!-- Қалқымалы танымбелгілер (Floating Badges) -->
+                        <div class="float-badge-1 absolute top-5 left-2 sm:left-0 z-20 bg-[#111827] text-white px-4 py-2.5 rounded-2xl shadow-xl border border-gray-700 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-[#2563EB] flex items-center justify-center font-bold text-xs">
+                                <i class="fa-solid fa-university"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold leading-none">METU</p>
+                                <p class="text-[10px] text-gray-400 mt-0.5">Студент</p>
+                            </div>
+                        </div>
+
+                        <div class="float-badge-2 absolute top-10 right-0 z-20 bg-white text-[#111827] px-4 py-2.5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-2.5">
+                <!-- Оң жақ фотосурет (Дөңгелек пішін және сәндік шеңбер) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
+                        <!-- Сыртқы көк сәндік шеңбер -->
+                        <div class="absolute inset-1 rounded-full border-[12px] border-[#2563EB]/15"></div>
+                        <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-[#2563EB] to-blue-400 shadow-2xl shadow-blue-600/20"></div>
+                        
+                        <!-- Негізгі дөңгелек фотосурет (1:1 шаршы контейнер + rounded-full) -->
+                        <div class="relative w-[82%] h-[82%] rounded-full overflow-hidden border-4 border-white shadow-xl bg-white z-10">
+                            <img src="WhatsApp Image 2026-12-05 at 17.43.06.jpeg" 
+                                 onerror="this.src='https://placehold.co/500x500/2563EB/FFFFFF?text=Кенжеқұл+Арман'" 
+                                 alt="Кенжеқұл Арман — METU студенті" 
+                                 class="w-full h-full object-cover object-[50%_22%] scale-105">
+                        </div>
+
+                        <!-- Қалқымалы танымбелгілер (Floating Badges) -->
+                        <div class="float-badge-1 -top-2 -left-2 sm:-left-4 z-20 bg-[#111827] text-white px-4 py-2.5 rounded-2xl shadow-xl border border-gray-700 flex items-center gap-2.5 absolute">
+                            <span class="w-8 h-8 rounded-xl bg-[#2563EB] flex items-center justify-center font-bold text-xs">
+                                <i class="fa-solid fa-university"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold leading-none">METU</p>
+                                <p class="text-[10px] text-gray-400 mt-0.5">Студент</p>
+                            </div>
+                        </div>
+
+                        <div class="float-badge-2 top-6 -right-3 sm:-right-5 z-20 bg-white text-[#111827] px-4 py-2.5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-2.5 absolute">
+                            <span class="w-8 h-8 rounded-xl bg-[#10B981]/15 text-[#10B981] flex items-center justify-center font-bold text-xs">
+                                <i class="fa-solid fa-code"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold leading-none">HTML & CSS</p>
+                                <p class="text-[10px] text-[#6B7280] mt-0.5">Веб-әзірлеу</p>
+                            </div>
+                        </div>
+
+                        <div class="float-badge-3 -bottom-3 -left-2 sm:-left-4 z-20 bg-white text-[#111827] px-4 py-2.5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-2.5 absolute">
+                            <span class="w-8 h-8 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center font-bold text-xs">
+                                <i class="fa-solid fa-futbol"></i>
+                            </span>
+                            <div>
+                                <p class="text-xs font-bold leading-none">Футбол</p>
+                                <p class="text-[10px] text-[#6B7280] mt-0.5">Спорт</p>
+                            </div>
+                        </div>
+
+                        <div class=" -bottom-2 right-2 sm:right-4 z-20 bg-[#10B981] text-white px-4 py-2 rounded-2xl shadow-lg text-xs font-bold absolute">
+                            17 жас • Шу
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 2. МЕНІҢ ОТБАСЫМ                                                -->
+        <!-- =============================================================== -->
+        <section id="family" class="py-16 sm:py-20 bg-white border-y border-gray-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Бөлім тақырыбы -->
+                <div class="max-w-3xl mb-12">
+                    <div class="inline-flex items-center gap-2 text-[#EF4444] text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="w-6 h-0.5 bg-[#EF4444]"></span>
+                        <span>Ең қымбат жандар</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111827]">Менің отбасым</h2>
+                    <p class="text-base text-[#6B7280] mt-3 leading-relaxed">
+                        Отбасым — мен үшін ең қымбат жандар. Мен отбасымда анам, әкем, атам, апам және ініммен бірге өстім. Олар маған әрдайым қолдау көрсетеді.
+                    </p>
+                </div>
+
+                <!-- 4 Отбасылық фотосурет және сипаттама карточкалары (Тік 3:4 пропорциямен) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- 1. Отбасы (Жалпы сурет) -->
+                    <div class="rounded-3xl bg-[#F4F6FC] border border-gray-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                        <div class="relative aspect-[3/4] w-full overflow-hidden bg-gray-200">
+                            <img src="WhatsApp Image 2026-12-05 at 17.43.05.jpeg" 
+                                 onerror="this.src='https://placehold.co/450x600/2563EB/FFFFFF?text=Отбасым'" 
+                                 alt="Отбасыммен бірге" 
+                                 class="w-full h-full object-cover object-[50%_68%] group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-xl bg-[#111827]/85 text-white text-xs font-semibold backdrop-blur-xs">
+                                <i class="fa-solid fa-star text-[#F59E0B] mr-1"></i> Отбасы
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="text-lg font-bold text-[#111827]">Отбасылық бірлік</h3>
+                            <p class="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
+                                Мектеп бітіру салтанатында отбасыммен бірге. Жақындарымның қолдауы мен сенімі маған әрдайым күш-жігер береді.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Ата-анам -->
+                    <div class="rounded-3xl bg-[#F4F6FC] border border-gray-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                        <div class="relative aspect-[3/4] w-full overflow-hidden bg-gray-200">
+                            <img src="WhatsApp Image 2026-12-05 at 17.43.08.jpeg" 
+                                 onerror="this.src='https://placehold.co/450x600/EF4444/FFFFFF?text=Ата-анам'" 
+                                 alt="Ата-анам" 
+                                 class="w-full h-full object-cover object-[50%_65%] group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-xl bg-[#EF4444] text-white text-xs font-semibold shadow-sm">
+                                <i class="fa-solid fa-heart mr-1"></i> Ата-анам
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="text-lg font-bold text-[#111827]">Ата-анам</h3>
+                            <p class="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
+                                Анам мен әкем маған тәрбие беріп, әр бастамамда қолдайды. Олардың ақыл-кеңесі мен мейірімі — менің өмірлік бағдарым.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Атам мен апам -->
+                    <div class="rounded-3xl bg-[#F4F6FC] border border-gray-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                        <div class="relative aspect-[3/4] w-full overflow-hidden bg-gray-200">
+                            <img src="WhatsApp Image 2026-12-05 at 17.43.09.jpeg" 
+                                 onerror="this.src='https://placehold.co/450x600/F59E0B/FFFFFF?text=Атам+мен+апам'" 
+                                 alt="Атам мен апам" 
+                                 class="w-full h-full object-cover object-[50%_72%] group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-xl bg-[#F59E0B] text-white text-xs font-semibold shadow-sm">
+                                <i class="fa-solid fa-crown mr-1"></i> Отбасылық сәт
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="text-lg font-bold text-[#111827]">Атам мен апам</h3>
+                            <p class="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
+                                Үлкендеріміздің ақылы мен өмірлік тәжірибесі біз үшін маңызды. Шаңырағымыздың берекесі мен ақ батасы бізді алға жетелейді.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Інім -->
+                    <div class="rounded-3xl bg-[#F4F6FC] border border-gray-200/80 overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                        <div class="relative aspect-[3/4] w-full overflow-hidden bg-gray-200">
+                            <img src="WhatsApp Image 2026-12-05 at 17.43.07.jpeg" 
+                                 onerror="this.src='https://placehold.co/450x600/10B981/FFFFFF?text=Інім'" 
+                                 alt="Інім" 
+                                 class="w-full h-full object-cover object-[42%_65%] group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-xl bg-[#10B981] text-white text-xs font-semibold shadow-sm">
+                                <i class="fa-solid fa-face-smile mr-1"></i> Бала / Інім
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="text-lg font-bold text-[#111827]">Інім</h3>
+                            <p class="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
+                                Інім — отбасымыздың қуанышы. Оған әрдайым жақсы үлгі болып, бірге қызықты уақыт өткізгенді ұнатамын.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 3. МЕНІҢ ҚЫЗЫҒУШЫЛЫҚТАРЫМ                                       -->
+        <!-- =============================================================== -->
+        <section id="hobbies" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Бөлім тақырыбы -->
+            <div class="max-w-3xl mb-12">
+                <div class="inline-flex items-center gap-2 text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-2">
+                    <span class="w-6 h-0.5 bg-[#2563EB]"></span>
+                    <span>Хобби және сүйікті іс-әрекеттер</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111827]">Менің қызығушылықтарым</h2>
+                <p class="text-base text-[#6B7280] mt-3 leading-relaxed">
+                    Бос уақытымды тиімді өткізуге тырысамын: спортпен шұғылданамын, веб-технологияларды үйренемін және жаңа білім іздеймін.
+                </p>
+            </div>
+
+            <!-- 3 Негізгі қызығушылық карточкасы -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="portfolio-card p-7">
+                    <div class="w-14 h-14 rounded-2xl bg-[#10B981]/10 text-[#10B981] flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#111827]">Футбол және спорт</h3>
+                    <p class="text-sm text-[#6B7280] mt-2.5 leading-relaxed">
+                        Футбол жарыстарына қатысу арқылы командалық тәжірибе жинадым. Спорт — денсаулық кепілі және жігерлендіруші күш.
+                    </p>
+                </div>
+
+                <div class="portfolio-card p-7">
+                    <div class="w-14 h-14 rounded-2xl bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#111827]">Веб-әзірлеу (HTML & CSS)</h3>
+                    <p class="text-sm text-[#6B7280] mt-2.5 leading-relaxed">
+                        HTML және CSS тілдерін үйреніп, заманауи дизайндағы осы жеке веб-сайтты өз қолыммен жасап шығардым.
+                    </p>
+                </div>
+
+                <div class="portfolio-card p-7">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F59E0B]/10 text-[#F59E0B] flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#111827]">Жаңа дағдыларды меңгеру</h3>
+                    <p class="text-sm text-[#6B7280] mt-2.5 leading-relaxed">
+                        Инженерлік-технологиялық бағыттағы жаңалықтарды бақылап, күн сайын өзімді дамытуға қызығамын.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 4. МЕНІҢ ЖЕТІСТІКТЕРІМ ЖӘНЕ АЛДАҒЫ МАҚСАТТАРЫМ                  -->
+        <!-- =============================================================== -->
+        <section id="achievements" class="py-16 sm:py-20 bg-white border-y border-gray-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Бөлім тақырыбы -->
+                <div class="max-w-3xl mb-12">
+                    <div class="inline-flex items-center gap-2 text-[#10B981] text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="w-6 h-0.5 bg-[#10B981]"></span>
+                        <span>Нәтижелер мен болашақ жоспар</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111827]">Менің жетістіктерім</h2>
+                    <p class="text-base text-[#6B7280] mt-3 leading-relaxed">
+                        «Мен үшін жетістік — тек марапат алу емес, күн сайын жаңа нәрсе үйреніп, алға ұмтылу.»
+                    </p>
+                </div>
+
+                <!-- 3 Жетістік карточкасы (Білім, Спорт, Даму) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    
+                    <!-- Білім -->
+                    <div class="rounded-3xl bg-[#F4F6FC] p-7 border border-gray-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-12 h-12 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-xs font-bold">Білім</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#111827]">Мектепті аяқтау және ЖОО</h3>
+                            <p class="text-sm text-[#6B7280] mt-2.5 leading-relaxed">
+                                Мектепті аяқтап, жоғары оқу орнына (METU) түсу — маңызды белестерімнің бірі.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-200/70 flex items-center gap-2 text-xs font-semibold text-[#10B981]">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Маңызды белес бағындырылды</span>
+                        </div>
+                    </div>
+
+                    <!-- Спорт -->
+                    <div class="rounded-3xl bg-[#F4F6FC] p-7 border border-gray-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-12 h-12 rounded-2xl bg-[#10B981] text-white flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-[#10B981]/10 text-[#10B981] text-xs font-bold">Спорт</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#111827]">Футбол жарыстары</h3>
+                            <p class="text-sm text-[#6B7280] mt-2.5 leading-relaxed">
+                                Футбол жарыстарына қатысу арқылы командалық тәжірибе жинадым, достық пен табандылықты шыңдадым.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-200/70 flex items-center gap-2 text-xs font-semibold text-[#10B981]">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Командалық тәжірибе</span>
+                        </div>
+                    </div>
+
+                    <!-- Даму -->
+                    <div class="rounded-3xl bg-[#F4F6FC] p-7 border border-gray-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="w-12 h-12 rounded-2xl bg-[#F59E0B] text-white flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-[#F59E0B]/10 text-[#F59E0B] text-xs font-bold">Даму</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[#111827]">Жеке веб-сайт құру</h3>
+                            <p class="text-sm text-[#6B7280] mt-2.5 leading-relaxed">
+                                HTML және CSS тілдерін үйреніп, осы жеке веб-сайтты жасадым. Бұл менің IT саласындағы алғашқы жобам.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-200/70 flex items-center gap-2 text-xs font-semibold text-[#10B981]">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>HTML & CSS тәжірибесі</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Алдағы мақсаттарым блогы -->
+                <div class="rounded-3xl bg-[#111827] text-white p-8 sm:p-10">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">Болашаққа қадам</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">Алдағы мақсаттарым</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold text-gray-200 self-start">
+                            <i class="fa-solid fa-rocket text-[#10B981]"></i> Тек алға ұмтылу
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-2xl font-black text-[#2563EB]">01</span>
+                            <h4 class="text-lg font-bold mt-2">Оқуымды жақсы нәтижемен аяқтау</h4>
+                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                Университет қабырғасында сапалы білім алып, барлық пәндерді жоғары деңгейде меңгеру.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-2xl font-black text-[#10B981]">02</span>
+                            <h4 class="text-lg font-bold mt-2">Жаңа білім мен тәжірибе жинау</h4>
+                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                Заманауи технологияларды, бағдарламалау тілдерін және инженерлік шешімдерді тәжірибе жүзінде игеру.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                            <span class="text-2xl font-black text-[#F59E0B]">03</span>
+                            <h4 class="text-lg font-bold mt-2">Өз мамандығым бойынша білікті маман болу</h4>
+                            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                                Еліміздің дамуына үлес қосатын кәсіби, бәсекеге қабілетті маман атану.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 5. БАЙЛАНЫС (CONTACT & SOCIAL LINKS)                            -->
+        <!-- =============================================================== -->
+        <section id="contact" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Бөлім тақырыбы -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-2">
+                    <span>Кері байланыс</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111827]">Менімен байланыс</h2>
+                <p class="text-base text-[#6B7280] mt-3">
+                    Әлеуметтік желілерім арқылы жазыңыз немесе төмендегі форма арқылы тікелей хабарлама қалдырыңыз.
+                </p>
+            </div>
+
+            <!-- 3 Әлеуметтік желі гиперсілтемелері -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <!-- TikTok -->
+                <a href="https://www.tiktok.com/@armanym_7" target="_blank" rel="noopener noreferrer" class="portfolio-card p-6 flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-[#111827] text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-[#6B7280]">TikTok</p>
+                            <p class="text-lg font-bold text-[#111827] group-hover:text-[#2563EB] transition-colors">@armanym_7</p>
+                        </div>
+                    </div>
+                    <span class="w-9 h-9 rounded-xl bg-[#F4F6FC] group-hover:bg-[#2563EB] group-hover:text-white flex items-center justify-center text-[#6B7280] transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/arma__n08?cnvx=bDJpbDF0em9vdGx1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="portfolio-card p-6 flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#F59E0B] via-[#EF4444] to-purple-600 text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-[#6B7280]">Instagram</p>
+                            <p class="text-lg font-bold text-[#111827] group-hover:text-[#EF4444] transition-colors">@arma__n08</p>
+                        </div>
+                    </div>
+                    <span class="w-9 h-9 rounded-xl bg-[#F4F6FC] group-hover:bg-[#EF4444] group-hover:text-white flex items-center justify-center text-[#6B7280] transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </span>
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me/Armanym_7" target="_blank" rel="noopener noreferrer" class="portfolio-card p-6 flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-[#6B7280]">Telegram</p>
+                            <p class="text-lg font-bold text-[#111827] group-hover:text-[#2563EB] transition-colors">@Armanym_7</p>
+                        </div>
+                    </div>
+                    <span class="w-9 h-9 rounded-xl bg-[#F4F6FC] group-hover:bg-[#2563EB] group-hover:text-white flex items-center justify-center text-[#6B7280] transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Байланыс деректері мен хабарлама формасы -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Сол жақ: Электрондық пошта және мекенжай -->
+                <div class="lg:col-span-5 portfolio-card p-7 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <h3 class="text-xl font-bold text-[#111827]">Байланыс ақпараты</h3>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-[#6B7280]">Электрондық пошта</p>
+                                <a href="mailto:arman.kenzhekul@metu.edu.kz" class="text-sm font-bold text-[#111827] hover:text-[#2563EB] break-all">
+                                    arman.kenzhekul@metu.edu.kz
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-[#10B981]/10 text-[#10B981] flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-[#6B7280]">Туған өлкем және оқу орным</p>
+                                <p class="text-sm font-bold text-[#111827]">Жамбыл облысы, Шу ауданы</p>
+                                <p class="text-xs text-[#6B7280] mt-0.5">Алматы қ., Халықаралық инженерлік-технологиялық университеті (METU)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-[#F4F6FC] text-xs text-[#6B7280] leading-relaxed">
+                        <strong class="text-[#111827]">Ескерту:</strong> Бұл веб-сайт ИКТ 2РК «Өз веб-сайтыңды құру» СӨЖ тапсырмасы аясында HTML және CSS тілдерінде әзірленді.
+                    </div>
+                </div>
+
+                <!-- Оң жақ: Хабарлама жіберу формасы -->
+                <div class="lg:col-span-7 portfolio-card p-7">
+                    <h3 class="text-xl font-bold text-[#111827] mb-1">Хабарлама жіберу</h3>
+                    <p class="text-xs text-[#6B7280] mb-6">Өз пікіріңізді немесе сұрағыңызды қалдырыңыз.</p>
+
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-[#111827] mb-1.5">Аты-жөніңіз *</label>
+                                <input type="text" required placeholder="Атыңызды жазыңыз" class="w-full px-4 py-3 rounded-xl bg-[#F4F6FC] border border-gray-200 text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-[#111827] mb-1.5">Email немесе Telegram *</label>
+                                <input type="text" required placeholder="example@mail.kz" class="w-full px-4 py-3 rounded-xl bg-[#F4F6FC] border border-gray-200 text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-[#111827] mb-1.5">Хабарлама *</label>
+                            <textarea rows="4" required placeholder="Хабарлама мәтінін осында жазыңыз..." class="w-full px-4 py-3 rounded-xl bg-[#F4F6FC] border border-gray-200 text-sm focus:outline-none focus:border-[#2563EB] focus:bg-white transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-md shadow-blue-600/20 inline-flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Хабарламаны жіберу</span>
+                        </button>
+                    </form>
+
+                    <div id="formSuccessAlert" class="hidden mt-4 p-4 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 text-[#10B981] text-sm font-medium flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                        <div>
+                            <p class="font-bold">Хабарламаңыз сәтті жіберілді!</p>
+                            <p class="text-xs text-emerald-700">Рақмет! Кенжеқұл Арман жақын арада жауап береді.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- ТӨМЕНГІ КОЛОНТИТУЛ (FOOTER #111827)                                  -->
+    <!-- =================================================================== -->
+    <footer class="bg-[#111827] text-gray-400 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-[#2563EB] text-white font-extrabold flex items-center justify-center text-sm">A</span>
+                <div>
+                    <p class="text-white font-bold">Кенжеқұл Арман Арыстанұлы</p>
+                    <p class="text-[11px] text-gray-400">© 2026 Барлық құқықтар қорғалған.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="#home" class="hover:text-white transition-colors">Басты бет</a>
+                <a href="#family" class="hover:text-white transition-colors">Менің отбасым</a>
+                <a href="#hobbies" class="hover:text-white transition-colors">Қызығушылықтарым</a>
+                <a href="#achievements" class="hover:text-white transition-colors">Жетістіктерім</a>
+                <a href="#contact" class="hover:text-white transition-colors">Байланыс</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ИНТЕРАКТИВТІ СКРИПТ (Scroll Spy, мобильді мәзір, видео және форма) -->
+    <script>
+        // Мобильді мәзірді ашу/жабу
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.add('hidden');
+        }
+
+        // Төмен қарай айналдырғанда (scroll) жоғарғы мәзірдегі белсенді бөлімді автоматты түрде белгілеу
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('#topNav .nav-link');
+
+        window.addEventListener('scroll', () => {
+            let currentId = 'home';
+            const scrollPosition = window.scrollY + 180;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href').replace('#', '');
+                if (href === currentId) {
+                    link.className = 'nav-link px-3.5 py-2 rounded-xl text-sm font-semibold bg-[#2563EB] text-white transition-all';
+                } else {
+                    link.className = 'nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition-all';
+                }
+            });
+        });
+
+        // Кері байланыс формасы
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const alertBox = document.getElementById('formSuccessAlert');
+            const form = document.getElementById('contactForm');
+            alertBox.classList.remove('hidden');
+            form.reset();
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
